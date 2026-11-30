@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import cover from "../assets/ebook-cover.jpg";
+import logo from "../assets/gavranfarm-logo.jpg.asset.json";
 import { BRAND, CHAPTERS } from "../content/ebook";
 
 export const Route = createFileRoute("/")({
@@ -27,7 +28,7 @@ function Index() {
   return (
     <main className="min-h-screen bg-background font-marathi text-foreground">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <span className="text-lg font-extrabold text-primary">🐓 GavRan Farm</span>
+        <img src={logo.url} alt="GavRan Farm" width={72} height={72} className="h-18 w-18 rounded-full" />
         <span className="text-sm text-muted-foreground">{BRAND.site}</span>
       </header>
       <section className="mx-auto grid max-w-5xl gap-10 px-4 py-8 md:grid-cols-2 md:items-center">

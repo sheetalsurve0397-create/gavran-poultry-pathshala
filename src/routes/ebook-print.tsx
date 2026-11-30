@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import cover from "../assets/ebook-cover.jpg";
+import logo from "../assets/gavranfarm-logo.jpg.asset.json";
 import { BRAND, BREEDS, CHAPTERS, ROI, VACCINES, type Block } from "../content/ebook";
 
 export const Route = createFileRoute("/ebook-print")({
@@ -77,7 +78,8 @@ function EbookPrint() {
       </div>
 
       <section className="ebook-page ebook-cover">
-        <div className="text-sm tracking-widest uppercase">GavRan Farm • {BRAND.site}</div>
+        <img src={logo.url} alt="GavRan Farm" width={110} height={110} className="rounded-full" />
+        <div className="text-sm tracking-widest">{BRAND.site}</div>
         <img src={cover} alt="गावरान कोंबड्या — ई-बुक कव्हर" width={768} height={1024} className="cover-img" />
         <h1>{BRAND.title}</h1>
         <p className="text-xl">{BRAND.subtitle}</p>
