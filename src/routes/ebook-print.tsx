@@ -33,21 +33,21 @@ function Table({ kind }: { kind: "breeds" | "vaccine" | "roi" }) {
   if (kind === "breeds")
     return (
       <table className="ebook-table">
-        <thead><tr><th>#</th><th>जात</th><th>मूळ</th><th>वैशिष्ट्ये</th></tr></thead>
-        <tbody>{BREEDS.map((r, i) => <tr key={r[0]}><td>{mr(i + 1)}</td><td className="font-semibold">{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody>
+        <thead><tr><th>#</th><th>जात</th><th>वैशिष्ट्ये</th></tr></thead>
+        <tbody>{BREEDS.map((r, i) => <tr key={r[0]}><td>{mr(i + 1)}</td><td className="font-semibold">{r[0]}</td><td>{r[1]}</td></tr>)}</tbody>
       </table>
     );
   if (kind === "vaccine")
     return (
       <table className="ebook-table">
-        <thead><tr><th>वय</th><th>लस</th><th>पद्धत</th><th>टीप</th></tr></thead>
-        <tbody>{VACCINES.map((r) => <tr key={r[0] + r[1]}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
+        <thead><tr><th>पिल्लाचे वय (दिवस)</th><th>लसीचे नाव (Vaccine)</th><th>देण्याची पद्धत</th></tr></thead>
+        <tbody>{VACCINES.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
       </table>
     );
   return (
     <table className="ebook-table">
-      <thead><tr><th>तपशील</th><th className="text-right">रक्कम</th></tr></thead>
-      <tbody>{ROI.map((r, i) => <tr key={r[0]} className={i >= ROI.length - 3 ? "font-bold" : ""}><td>{r[0]}</td><td className="text-right">{r[1]}</td></tr>)}</tbody>
+      <thead><tr><th>तपशील (१०० पिल्लांची बॅच)</th><th className="text-right">अंदाजे खर्च / उत्पन्न (₹)</th></tr></thead>
+      <tbody>{ROI.map((r) => <tr key={r[0]} className={r[2] ? "font-bold" : ""}><td>{r[0]}</td><td className="text-right whitespace-nowrap">{r[1]}</td></tr>)}</tbody>
     </table>
   );
 }
@@ -55,6 +55,7 @@ function Table({ kind }: { kind: "breeds" | "vaccine" | "roi" }) {
 function renderBlock(b: Block, i: number) {
   if ("p" in b) return <p key={i}>{b.p}</p>;
   if ("h" in b) return <h3 key={i}>{b.h}</h3>;
+  if ("note" in b) return <p key={i} className="italic text-muted-foreground">({b.note})</p>;
   if ("ul" in b) return <ul key={i}>{b.ul.map((x) => <li key={x}>{x}</li>)}</ul>;
   return <Table key={i} kind={b.table} />;
 }
@@ -83,22 +84,30 @@ function EbookPrint() {
         <img src={cover} alt="गावरान कोंबड्या — ई-बुक कव्हर" width={768} height={1024} className="cover-img" />
         <h1>{BRAND.title}</h1>
         <p className="text-xl">{BRAND.subtitle}</p>
-        <p className="mt-4 text-lg font-semibold">लेखिका: {BRAND.author} ({BRAND.authorEn})</p>
+        <p className="mt-4 text-lg font-semibold">लेखक / मार्गदर्शक: {BRAND.author} ({BRAND.authorEn}) — GavRan Farm</p>
+        <p>{BRAND.address}</p>
         <p>WhatsApp: {BRAND.whatsapp}</p>
         <Footer />
       </section>
 
       <section className="ebook-page">
         <h2>अनुक्रमणिका</h2>
-        <ol className="toc">{CHAPTERS.map((c, i) => <li key={c.title}>धडा {mr(i + 1)}: {c.title}</li>)}</ol>
+        <ol className="toc">{CHAPTERS.map((c, i) => <li key={c.title}><a href={`#dhada-${i + 1}`} className="hover:text-primary hover:underline">धडा {mr(i + 1)}: {c.title}</a></li>)}</ol>
         <Footer />
       </section>
 
       {CHAPTERS.map((c, i) => (
-        <section key={c.title} className="ebook-page">
+        <section key={c.title} id={`dhada-${i + 1}`} className="ebook-page scroll-mt-28">
           <div className="chapter-no">धडा {mr(i + 1)}</div>
           <h2>{c.title}</h2>
           {c.blocks.map(renderBlock)}
+          {i === CHAPTERS.length - 1 && (
+            <div className="mt-8 border-t pt-4 text-center">
+              <p className="font-semibold">© २०२६ GavRan Farm • {BRAND.author} ({BRAND.authorEn})</p>
+              <p>पत्ता: {BRAND.address}</p>
+              <p>संपर्क / WhatsApp: {BRAND.whatsapp} | वेबसाइट: {BRAND.site}</p>
+            </div>
+          )}
           <Footer />
         </section>
       ))}
