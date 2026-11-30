@@ -18,6 +18,7 @@ export const BRAND = {
   whatsapp: "+91 9185266472",
   waNumber: "919185266472",
   price: 75,
+  upiId: "", // set when the UPI ID is ready
 };
 
 export const BREEDS: [string, string][] = [

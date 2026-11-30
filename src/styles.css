@@ -62,6 +62,11 @@
   --color-chart-3: var(--chart-3);
   --color-chart-4: var(--chart-4);
   --color-chart-5: var(--chart-5);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-emerald: var(--emerald);
+  --color-emerald-foreground: var(--emerald-foreground);
+  --color-success: var(--success);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar-primary: var(--sidebar-primary);
@@ -98,6 +103,14 @@
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
+  --gold: oklch(0.82 0.15 85);
+  --gold-foreground: oklch(0.25 0.05 60);
+  --emerald: oklch(0.55 0.13 160);
+  --emerald-foreground: oklch(0.98 0.01 160);
+  --success: oklch(0.55 0.15 150);
+  --shadow-gold: 0 0 18px color-mix(in oklab, var(--gold) 70%, transparent);
+  --shadow-book: 12px 14px 28px -8px oklch(0 0 0 / 40%), inset 6px 0 10px -4px oklch(0 0 0 / 35%);
+  --gradient-premium: linear-gradient(160deg, var(--card), var(--secondary));
   --sidebar: oklch(0.984 0.003 247.858);
   --sidebar-foreground: oklch(0.129 0.042 264.695);
   --sidebar-primary: oklch(0.208 0.042 265.755);
@@ -201,3 +214,10 @@
   .ebook-page:first-of-type { page-break-before: auto; break-before: auto; }
   .print-footer { display: block; position: fixed; left: 0; right: 0; bottom: -11mm; text-align: center; font-size: 8.5pt; color: #555; border-top: 1px solid #ccc; padding-top: 3px; }
 }
+
+.glow-gold { box-shadow: var(--shadow-gold); animation: glowpulse 2.4s ease-in-out infinite; }
+@keyframes glowpulse { 50% { box-shadow: 0 0 6px color-mix(in oklab, var(--gold) 50%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .glow-gold { animation: none; } }
+.book-3d { box-shadow: var(--shadow-book); transform: perspective(900px) rotateY(-8deg); transition: transform .4s; }
+.book-3d:hover { transform: perspective(900px) rotateY(0); }
+.bg-premium { background: var(--gradient-premium); }
