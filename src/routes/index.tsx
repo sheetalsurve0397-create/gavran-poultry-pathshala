@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import cover from "../assets/ebook-cover.jpg";
+import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
 import logo from "../assets/gavranfarm-logo.jpg.asset.json";
 import { BRAND, CHAPTERS } from "../content/ebook";
 import { BuyModal, type Product } from "../components/BuyModal";
@@ -30,11 +30,11 @@ function Index() {
         <span className="text-sm text-muted-foreground">{BRAND.site}</span>
       </header>
       <section className="mx-auto grid max-w-5xl gap-10 px-4 py-8 md:grid-cols-2 md:items-center">
-        <img src={cover} alt="गावरान कोंबड्या — ई-बुक कव्हर" width={768} height={1024} fetchPriority="high" className="w-full max-w-sm justify-self-center rounded-xl border-4 border-accent shadow-xl" />
+        <img src={coverAsset.url} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} fetchPriority="high" className="aspect-[2/3] w-full max-w-sm justify-self-center rounded-xl object-contain shadow-xl" />
         <div>
           <h1 className="text-3xl font-extrabold leading-snug text-primary md:text-4xl">{BRAND.title}</h1>
           <p className="mt-2 text-lg">{BRAND.subtitle}</p>
-          <p className="mt-3 text-muted-foreground">लेखक / मार्गदर्शक: {BRAND.author} ({BRAND.authorEn})</p>
+          <p className="mt-3 text-muted-foreground">प्रकाशक: GavRan Farm ({BRAND.site})</p>
           <ul className="mt-5 space-y-1">
             <li>✅ १० अस्सल गावरान व देशी जाती (सोनाली, सातपुडा, कावेरी, कडकनाथ…)</li>
             <li>✅ संपूर्ण लसीकरण वेळापत्रक</li>

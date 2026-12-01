@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import cover from "../assets/ebook-cover.jpg";
+import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
 import type { Product } from "./BuyModal";
 
 const EBOOK_POINTS = [
@@ -32,11 +32,11 @@ function Checks({ items }: { items: string[] }) {
   );
 }
 
-function Price({ old, now, suffix, pill }: { old: number; now: number; suffix?: string; pill: string }) {
+function Price({ old, now, suffix, prefix, pill }: { old: number; now: number; suffix?: string; prefix?: string; pill: string }) {
   return (
     <div className="mt-5 flex flex-wrap items-baseline gap-3">
       <span className="text-lg text-muted-foreground line-through">₹{old}</span>
-      <span className="text-4xl font-extrabold text-foreground">₹{now}{suffix && <span className="text-base font-semibold"> {suffix}</span>}</span>
+      <span className="text-4xl font-extrabold text-foreground">{prefix && <span className="text-xl font-bold">{prefix} </span>}₹{now}{suffix && <span className="text-base font-semibold"> {suffix}</span>}</span>
       <span className="rounded-full bg-success/15 px-3 py-1 text-xs font-bold text-success">{pill}</span>
     </div>
   );
@@ -54,14 +54,16 @@ export function StoreSection({ onBuy }: { onBuy: (p: Product) => void }) {
           <article className="bg-premium relative grid gap-6 rounded-3xl border border-border p-6 shadow-xl sm:grid-cols-[200px_minmax(0,1fr)] md:p-8">
             <div className="relative mx-auto w-44 sm:w-full">
               <span className="glow-gold absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">🔥 सर्वोत्तम विक्री (Best Seller)</span>
-              <img src={cover} alt="गावरान कुक्कुटपालन ई-बुक कव्हर" width={768} height={1024} loading="lazy" className="book-3d aspect-[3/4] w-full rounded-r-lg rounded-l-sm object-cover" />
+              <img src={coverAsset.url} alt="Gavran Farm ई-बुक कव्हर — देशी कोंबड्यांचे संगोपन" width={1024} height={1536} loading="lazy" className="aspect-[2/3] w-full rounded-xl bg-card object-contain shadow-xl" />
             </div>
             <div className="min-w-0">
-              <h3 className="text-xl font-extrabold leading-snug text-primary md:text-2xl">गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत <span className="block text-base font-semibold text-foreground">१५ धड्यांची संपूर्ण मार्गदर्शिका (मराठी PDF)</span></h3>
+              <h3 className="text-xl font-extrabold leading-snug text-primary md:text-2xl">गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत </h3>
+              <p className="mt-2 text-sm font-semibold text-muted-foreground">प्रकाशक: GavRan Farm (gavranfarm.in)</p>
+              <span className="mt-3 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">📘 १५ धड्यांची संपूर्ण मार्गदर्शिका (मराठी PDF)</span>
               <p className="mt-4 font-bold">या ई-बुकमध्ये काय शिकायला मिळेल?</p>
               <Checks items={EBOOK_POINTS} />
-              <Price old={199} now={75} pill="62% OFF • एकदाच पेमेंट" />
-              <button type="button" onClick={() => onBuy(EBOOK)} className="mt-4 w-full rounded-xl bg-accent px-6 py-3.5 text-lg font-bold text-accent-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
+              <Price old={199} now={75} prefix="फक्त" pill="62% OFF" />
+              <button type="button" onClick={() => onBuy(EBOOK)} className="mt-4 w-full rounded-xl bg-success px-6 py-3.5 text-lg font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
                 आत्ताच ₹75 मध्ये खरेदी करा (Buy Now)
               </button>
               <Link to="/guide" className="mt-3 block text-center font-semibold text-primary underline-offset-4 hover:underline">धडा १ व २ मोफत वाचा →</Link>

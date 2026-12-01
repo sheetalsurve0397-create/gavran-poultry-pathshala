@@ -196,7 +196,7 @@
 .ebook-table tr { break-inside: avoid; }
 .ebook-cover { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; background: var(--secondary); }
 .ebook-cover h1 { font-size: 26pt; font-weight: 800; line-height: 1.35; color: var(--primary); margin-top: 0.75rem; }
-.cover-img { width: 110mm; height: 130mm; object-fit: cover; border-radius: 8px; border: 4px solid var(--accent); }
+.cover-img { height: 165mm; width: auto; aspect-ratio: 2/3; object-fit: contain; border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
 .ebook-footer {
   position: absolute; left: 18mm; right: 18mm; bottom: 9mm;
   border-top: 1px solid var(--border); padding-top: 4px;
