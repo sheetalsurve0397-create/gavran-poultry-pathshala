@@ -1,5 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
+import shed from "../assets/farm-shed.jpg";
+import chicks from "../assets/farm-chicks.jpg";
+import eggs from "../assets/farm-eggs.jpg";
+import feeding from "../assets/farm-feeding.jpg";
+import { EXTRAS } from "../content/ebook-extras";
 import { BRAND, BREEDS, CHAPTERS, ROI, VACCINES, type Block } from "../content/ebook";
 
 export const Route = createFileRoute("/ebook-print")({
@@ -17,13 +22,18 @@ export const Route = createFileRoute("/ebook-print")({
   component: EbookPrint,
 });
 
+const PHOTOS: Record<number, [string, string]> = {
+  0: [shed, "गावरान कोंबड्यांचा फार्म"], 2: [shed, "कमी खर्चातील शेड"], 3: [chicks, "ब्रूडरखाली पिल्ले"],
+  4: [feeding, "कोंबड्यांना अझोला खाद्य"], 5: [shed, "मुक्त संचार"], 9: [eggs, "गावरान अंडी"], 13: [chicks, "नवीन पिल्ले"],
+};
+
 const MR = ["०","१","२","३","४","५","६","७","८","९"];
 const mr = (n: number) => String(n).split("").map((d) => MR[Number(d)] ?? d).join("");
 
 function Footer() {
   return (
     <div className="ebook-footer">
-      © 2026 GavRan Farm • {BRAND.author} | {BRAND.site} | WhatsApp: {BRAND.whatsapp}
+      © 2026 GavRan Farm • {BRAND.site} | WhatsApp: {BRAND.whatsapp}
     </div>
   );
 }
@@ -62,7 +72,7 @@ function renderBlock(b: Block, i: number) {
 function EbookPrint() {
   return (
     <div className="ebook bg-muted min-h-screen font-marathi">
-      <div className="print-footer">© 2026 GavRan Farm • {BRAND.author} | {BRAND.site} | WhatsApp: {BRAND.whatsapp}</div>
+      <div className="print-footer">© 2026 GavRan Farm • {BRAND.site} | WhatsApp: {BRAND.whatsapp}</div>
       <div className="no-print sticky top-0 z-10 bg-primary text-primary-foreground shadow-md">
         <div className="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="text-sm underline">← मुख्य पान</Link>
@@ -98,10 +108,17 @@ function EbookPrint() {
         <section key={c.title} id={`dhada-${i + 1}`} className="ebook-page scroll-mt-28">
           <div className="chapter-no">धडा {mr(i + 1)}</div>
           <h2>{c.title}</h2>
+          {PHOTOS[i] && <img src={PHOTOS[i][0]} alt={PHOTOS[i][1]} width={1280} height={640} loading="lazy" className="ebook-photo" />}
           {c.blocks.map(renderBlock)}
+          {EXTRAS[i] && (
+            <>
+              <div className="ebook-tip"><strong>💡 खास शेतकरी टीप:</strong> {EXTRAS[i].tip}</div>
+              <div className="ebook-check"><strong>✅ मुख्य सारांश</strong><ul>{EXTRAS[i].checklist.map((x) => <li key={x}>{x}</li>)}</ul></div>
+            </>
+          )}
           {i === CHAPTERS.length - 1 && (
             <div className="mt-8 border-t pt-4 text-center">
-              <p className="font-semibold">© २०२६ GavRan Farm • {BRAND.author} ({BRAND.authorEn})</p>
+              <p className="font-semibold">© २०२६ GavRan Farm ({BRAND.site})</p>
               <p>पत्ता: {BRAND.address}</p>
               <p>संपर्क / WhatsApp: {BRAND.whatsapp} | वेबसाइट: {BRAND.site}</p>
             </div>
