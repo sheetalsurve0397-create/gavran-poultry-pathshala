@@ -5,7 +5,7 @@ import chicks from "../assets/farm-chicks.jpg";
 import eggs from "../assets/farm-eggs.jpg";
 import feeding from "../assets/farm-feeding.jpg";
 import { EXTRAS } from "../content/ebook-extras";
-import { INTRO, INTRO_SIGN, INTRO_TITLE } from "../content/ebook-additions";
+import { CONCLUSION, CONCLUSION_TITLE, INTRO, INTRO_SIGN, INTRO_TITLE, ROI500 } from "../content/ebook-additions";
 import { BRAND, BREEDS, CHAPTERS, ROI, VACCINES, type Block } from "../content/ebook";
 
 export const Route = createFileRoute("/ebook-print")({
@@ -39,7 +39,7 @@ function Footer() {
   );
 }
 
-function Table({ kind }: { kind: "breeds" | "vaccine" | "roi" }) {
+function Table({ kind }: { kind: "breeds" | "vaccine" | "roi" | "roi500" }) {
   if (kind === "breeds")
     return (
       <table className="ebook-table">
@@ -54,10 +54,11 @@ function Table({ kind }: { kind: "breeds" | "vaccine" | "roi" }) {
         <tbody>{VACCINES.map((r) => <tr key={r[0]}>{r.map((c, j) => <td key={j}>{c}</td>)}</tr>)}</tbody>
       </table>
     );
+  const rows = kind === "roi500" ? ROI500 : ROI;
   return (
     <table className="ebook-table">
-      <thead><tr><th>तपशील (१०० पिल्लांची बॅच)</th><th className="text-right">अंदाजे खर्च / उत्पन्न (₹)</th></tr></thead>
-      <tbody>{ROI.map((r) => <tr key={r[0]} className={r[2] ? "font-bold" : ""}><td>{r[0]}</td><td className="text-right whitespace-nowrap">{r[1]}</td></tr>)}</tbody>
+      <thead><tr><th>तपशील ({kind === "roi500" ? "५००" : "१००"} पिल्लांची बॅच)</th><th className="text-right">अंदाजे खर्च / उत्पन्न (₹)</th></tr></thead>
+      <tbody>{rows.map((r) => <tr key={r[0]} className={r[2] ? "font-bold" : ""}><td>{r[0]}</td><td className="text-right whitespace-nowrap">{r[1]}</td></tr>)}</tbody>
     </table>
   );
 }
@@ -134,6 +135,17 @@ function EbookPrint() {
           <Footer />
         </section>
       ))}
+
+      <section className="ebook-page">
+        <h2>{CONCLUSION_TITLE}</h2>
+        {CONCLUSION.map((t) => <p key={t}>{t}</p>)}
+        <div className="mt-8 border-t pt-4 text-center">
+          <p className="font-semibold">© २०२६ GavRan Farm ({BRAND.site})</p>
+          <p>पत्ता: {BRAND.address}</p>
+          <p>संपर्क / WhatsApp: {BRAND.whatsapp} | वेबसाइट: {BRAND.site}</p>
+        </div>
+        <Footer />
+      </section>
     </div>
   );
 }

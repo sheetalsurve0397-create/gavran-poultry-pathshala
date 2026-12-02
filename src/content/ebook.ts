@@ -3,7 +3,7 @@ export type Block =
   | { h: string }
   | { ul: string[] }
   | { note: string }
-  | { table: "breeds" | "vaccine" | "roi" };
+  | { table: "breeds" | "vaccine" | "roi" | "roi500" };
 
 export type Chapter = { title: string; blocks: Block[] };
 
