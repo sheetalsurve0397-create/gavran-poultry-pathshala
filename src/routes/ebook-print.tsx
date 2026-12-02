@@ -5,6 +5,7 @@ import chicks from "../assets/farm-chicks.jpg";
 import eggs from "../assets/farm-eggs.jpg";
 import feeding from "../assets/farm-feeding.jpg";
 import { EXTRAS } from "../content/ebook-extras";
+import { INTRO, INTRO_SIGN, INTRO_TITLE } from "../content/ebook-additions";
 import { BRAND, BREEDS, CHAPTERS, ROI, VACCINES, type Block } from "../content/ebook";
 
 export const Route = createFileRoute("/ebook-print")({
@@ -95,6 +96,13 @@ function EbookPrint() {
         <p className="mt-4 text-lg font-semibold">प्रकाशक: GavRan Farm ({BRAND.site})</p>
         <p>{BRAND.address}</p>
         <p>WhatsApp: {BRAND.whatsapp}</p>
+        <Footer />
+      </section>
+
+      <section className="ebook-page">
+        <h2>{INTRO_TITLE}</h2>
+        {INTRO.map((t) => <p key={t}>{t}</p>)}
+        <p className="mt-6 text-right font-semibold">{INTRO_SIGN}</p>
         <Footer />
       </section>
 

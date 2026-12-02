@@ -166,3 +166,12 @@ export const CHAPTERS: Chapter[] = [
     ] },
   ]},
 ];
+
+// Merge user-added sections (src/content/ebook-additions.ts) without touching original blocks.
+import { ADDITIONS } from "./ebook-additions";
+for (const [k, extra] of Object.entries(ADDITIONS)) {
+  const ch = CHAPTERS[Number(k)];
+  if (!ch) continue;
+  if (Number(k) === 1) ch.blocks.splice(ch.blocks.length - 1, 0, ...extra);
+  else ch.blocks.push(...extra);
+}
