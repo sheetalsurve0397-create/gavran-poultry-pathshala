@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import logoAsset from "../assets/gavranfarm-logo.jpg.asset.json";
 import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
 import shed from "../assets/farm-shed.jpg";
 import chicks from "../assets/farm-chicks.jpg";
@@ -31,12 +32,11 @@ const PHOTOS: Record<number, [string, string]> = {
 const MR = ["०","१","२","३","४","५","६","७","८","९"];
 const mr = (n: number) => String(n).split("").map((d) => MR[Number(d)] ?? d).join("");
 
+const SUPPORT_EMAIL = "support@gavranfarm.in";
+const FOOTER_TEXT = `GavRan Farm — गावरान कुक्कुटपालन मार्गदर्शन | अधिकृत वेबसाइट: ${BRAND.site}`;
+
 function Footer() {
-  return (
-    <div className="ebook-footer">
-      © 2026 GavRan Farm • {BRAND.site} | WhatsApp: {BRAND.whatsapp}
-    </div>
-  );
+  return <div className="ebook-footer">{FOOTER_TEXT}</div>;
 }
 
 function Table({ kind }: { kind: "breeds" | "vaccine" | "roi" | "roi500" }) {
@@ -74,7 +74,7 @@ function renderBlock(b: Block, i: number) {
 function EbookPrint() {
   return (
     <div className="ebook bg-muted min-h-screen font-marathi">
-      <div className="print-footer">© 2026 GavRan Farm • {BRAND.site} | WhatsApp: {BRAND.whatsapp}</div>
+      <img src={logoAsset.url} alt="" aria-hidden="true" className="print-watermark" />
       <div className="no-print sticky top-0 z-10 bg-primary text-primary-foreground shadow-md">
         <div className="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="text-sm underline">← मुख्य पान</Link>
@@ -96,25 +96,28 @@ function EbookPrint() {
         <p className="text-xl">{BRAND.subtitle}</p>
         <p className="mt-4 text-lg font-semibold">प्रकाशक: GavRan Farm ({BRAND.site})</p>
         <p>{BRAND.address}</p>
-        <p>WhatsApp: {BRAND.whatsapp}</p>
+        <p>वेबसाइट: {BRAND.site} | ईमेल: {SUPPORT_EMAIL}</p>
+        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
-      <section className="ebook-page">
+      <section className="ebook-page has-watermark">
         <h2>{INTRO_TITLE}</h2>
         {INTRO.map((t) => <p key={t}>{t}</p>)}
         <p className="mt-6 text-right font-semibold">{INTRO_SIGN}</p>
+        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
-      <section className="ebook-page">
+      <section className="ebook-page has-watermark">
         <h2>अनुक्रमणिका</h2>
         <ol className="toc">{CHAPTERS.map((c, i) => <li key={c.title}><a href={`#dhada-${i + 1}`} className="hover:text-primary hover:underline">धडा {mr(i + 1)}: {c.title}</a></li>)}</ol>
+        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
       {CHAPTERS.map((c, i) => (
-        <section key={c.title} id={`dhada-${i + 1}`} className="ebook-page scroll-mt-28">
+        <section key={c.title} id={`dhada-${i + 1}`} className="ebook-page has-watermark scroll-mt-28">
           <div className="chapter-no">धडा {mr(i + 1)}</div>
           <h2>{c.title}</h2>
           {PHOTOS[i] && <img src={PHOTOS[i][0]} alt={PHOTOS[i][1]} width={1280} height={640} loading="lazy" className="ebook-photo" />}
@@ -125,25 +128,20 @@ function EbookPrint() {
               <div className="ebook-check"><strong>✅ मुख्य सारांश</strong><ul>{EXTRAS[i].checklist.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </>
           )}
-          {i === CHAPTERS.length - 1 && (
-            <div className="mt-8 border-t pt-4 text-center">
-              <p className="font-semibold">© २०२६ GavRan Farm ({BRAND.site})</p>
-              <p>पत्ता: {BRAND.address}</p>
-              <p>संपर्क / WhatsApp: {BRAND.whatsapp} | वेबसाइट: {BRAND.site}</p>
-            </div>
-          )}
+          <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
           <Footer />
         </section>
       ))}
 
-      <section className="ebook-page">
+      <section className="ebook-page has-watermark">
         <h2>{CONCLUSION_TITLE}</h2>
         {CONCLUSION.map((t) => <p key={t}>{t}</p>)}
         <div className="mt-8 border-t pt-4 text-center">
           <p className="font-semibold">© २०२६ GavRan Farm ({BRAND.site})</p>
           <p>पत्ता: {BRAND.address}</p>
-          <p>संपर्क / WhatsApp: {BRAND.whatsapp} | वेबसाइट: {BRAND.site}</p>
+          <p>अधिकृत वेबसाइट: {BRAND.site} | ईमेल: {SUPPORT_EMAIL}</p>
         </div>
+        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
     </div>
