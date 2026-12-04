@@ -1,14 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import logoAsset from "../assets/gavranfarm-logo.jpg.asset.json";
 import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
-import chapter1 from "../assets/chapter-1-introduction.png.asset.json";
-import chapter2 from "../assets/chapter-2-breeds.png.asset.json";
-import chapter3 from "../assets/chapter-3-shed.png.asset.json";
-import chapter4 from "../assets/chapter-4-brooding.png.asset.json";
-import chapter5 from "../assets/chapter-5-feeding.png.asset.json";
 import shed from "../assets/farm-shed.jpg";
 import chicks from "../assets/farm-chicks.jpg";
 import eggs from "../assets/farm-eggs.jpg";
+import feeding from "../assets/farm-feeding.jpg";
 import { EXTRAS } from "../content/ebook-extras";
 import { CONCLUSION, CONCLUSION_TITLE, INTRO, INTRO_SIGN, INTRO_TITLE, ROI500 } from "../content/ebook-additions";
 import { BRAND, BREEDS, CHAPTERS, ROI, VACCINES, type Block } from "../content/ebook";
@@ -29,16 +25,9 @@ export const Route = createFileRoute("/ebook-print")({
 });
 
 const PHOTOS: Record<number, [string, string]> = {
-  5: [shed, "मुक्त संचार"], 9: [eggs, "गावरान अंडी"], 13: [chicks, "नवीन पिल्ले"],
+  0: [shed, "गावरान कोंबड्यांचा फार्म"], 2: [shed, "कमी खर्चातील शेड"], 3: [chicks, "ब्रूडरखाली पिल्ले"],
+  4: [feeding, "कोंबड्यांना अझोला खाद्य"], 5: [shed, "मुक्त संचार"], 9: [eggs, "गावरान अंडी"], 13: [chicks, "नवीन पिल्ले"],
 };
-
-const CHAPTER_IMAGES = [
-  [chapter1.url, "गावरान कोंबड्यांची ओळख आणि जाती"],
-  [chapter2.url, "अंडी निवड आणि घरगुती इन्क्युबेटर"],
-  [chapter3.url, "अंडी उबवणी आणि कँडलिंग"],
-  [chapter4.url, "पिल्लांचे ब्रूडिंग आणि तापमान नियंत्रण"],
-  [chapter5.url, "पिल्लांची विशेष काळजी आणि खाद्य"],
-] as const;
 
 const MR = ["०","१","२","३","४","५","६","७","८","९"];
 const mr = (n: number) => String(n).split("").map((d) => MR[Number(d)] ?? d).join("");
@@ -129,13 +118,8 @@ function EbookPrint() {
 
       {CHAPTERS.map((c, i) => (
         <section key={c.title} id={`dhada-${i + 1}`} className="ebook-page has-watermark scroll-mt-28">
-          <div className="ebook-chapter-heading">
-            <div className="chapter-no">धडा {mr(i + 1)}</div>
-            <h2>{c.title}</h2>
-            {CHAPTER_IMAGES[i] && (
-              <img src={CHAPTER_IMAGES[i][0]} alt={CHAPTER_IMAGES[i][1]} width={1365} height={768} className="ebook-chapter-image my-3 h-52 w-full rounded-xl border border-chapter-image-border/40 object-cover shadow-sm" />
-            )}
-          </div>
+          <div className="chapter-no">धडा {mr(i + 1)}</div>
+          <h2>{c.title}</h2>
           {PHOTOS[i] && <img src={PHOTOS[i][0]} alt={PHOTOS[i][1]} width={1280} height={640} loading="lazy" className="ebook-photo" />}
           {c.blocks.map(renderBlock)}
           {EXTRAS[i] && (
