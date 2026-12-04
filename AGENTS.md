@@ -31,5 +31,6 @@ use the editor.
 
 - E-book text lives in src/content/ebook.ts and renders on /index and /ebook-print — one source for chapters and tables.
 - Print layout uses @page A4 margins plus @page @bottom-left/@bottom-right margin boxes so the footer and page number repeat on every printed page; a position:fixed .print-watermark repeats the logo.
+- Uploaded chapter images use CDN asset pointers and a heading/image group with print break avoidance to keep each image with its chapter heading.
 
 - Store products and the UPI/WhatsApp buy window live in src/components (StoreSection, BuyModal); BRAND.upiId empty hides the UPI pay link — keeps one payment flow for all products.
