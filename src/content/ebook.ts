@@ -3,7 +3,9 @@ export type Block =
   | { h: string }
   | { ul: string[] }
   | { note: string }
-  | { table: "breeds" | "vaccine" | "roi" | "roi500" };
+  | { table: "breeds" | "vaccine" | "roi" | "roi500" }
+  | { customTable: { headers: string[]; rows: string[][]; boldLastRow?: boolean } }
+  | { diagram: "shed" };
 
 export type Chapter = { title: string; blocks: Block[] };
 
@@ -174,4 +176,9 @@ for (const [k, extra] of Object.entries(ADDITIONS)) {
   if (!ch) continue;
   if (Number(k) === 1) ch.blocks.splice(ch.blocks.length - 1, 0, ...extra);
   else ch.blocks.push(...extra);
+}
+
+import { EXPANSIONS } from "./ebook-expansion";
+for (const [k, extra] of Object.entries(EXPANSIONS)) {
+  CHAPTERS[Number(k)]?.blocks.push(...extra);
 }

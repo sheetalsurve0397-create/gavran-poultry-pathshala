@@ -201,6 +201,11 @@
 .ebook-table th { background: var(--primary); color: var(--primary-foreground); text-align: left; padding: 0.75rem; }
 .ebook-table td { border: 1px solid var(--border); padding: 0.75rem; vertical-align: top; }
 .ebook-table tr { break-inside: avoid; }
+.ebook-table-wrap { width: 100%; margin: 0.75rem 0; break-inside: auto; }
+.ebook-table-wrap .ebook-table { margin: 0; }
+.ebook-faq-item { break-inside: avoid; margin-bottom: 1rem; }
+.ebook-faq-item h3 { margin-top: 0; }
+.shed-diagram { width: 100%; height: auto; margin: 0.75rem 0 1rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); break-inside: avoid; }
 .ebook-cover { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
 .page-watermark { position: absolute; top: 50%; left: 50%; width: 60%; max-width: 120mm; transform: translate(-50%, -50%); opacity: 0.06; pointer-events: none; z-index: 0; }
 .ebook-page > :not(.page-watermark) { position: relative; z-index: 1; }
