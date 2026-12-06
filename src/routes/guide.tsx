@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
+import coverAsset from "../assets/file_0000000086908211a64ccbcdb0f72060.png";
 import { BuyModal } from "../components/BuyModal";
 import { EBOOK } from "../components/StoreSection";
 import { BRAND, CHAPTERS, type Block } from "../content/ebook";
@@ -35,7 +35,7 @@ function Guide() {
         <Link to="/" className="text-sm text-primary underline">← मुख्य पान</Link>
         <p className="mt-6 text-sm font-semibold text-accent">मोफत नमुना</p>
         <div className="mt-2 grid gap-6 sm:grid-cols-[220px_minmax(0,1fr)] sm:items-center">
-          <img src={coverAsset.url} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} fetchPriority="high" className="mx-auto aspect-[2/3] w-52 rounded-xl object-contain shadow-xl sm:w-full" />
+          <img src={coverAsset} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} fetchPriority="high" className="mx-auto aspect-[2/3] w-52 rounded-xl object-contain shadow-xl sm:w-full" />
           <div className="min-w-0">
             <h1 className="text-3xl font-extrabold text-primary">{BRAND.title}</h1>
             <p className="mt-1 text-sm text-muted-foreground">प्रकाशक: GavRan Farm ({BRAND.site})</p>
