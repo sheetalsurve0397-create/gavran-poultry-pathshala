@@ -14,7 +14,7 @@ export const BRAND = {
   name: "GavRan Farm",
   title: "गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत",
   subtitle: "(१५ धड्यांची संपूर्ण व्यावहारिक मार्गदर्शिका)",
-  author: "GavRan Farm Team"
+  author: "GavRan Farm Team",
   authorEn: "GavRan Farm Team",
   address: "मु. पो. वाडीकोतावडे, ता. पाटण, जिल्हा सातारा, महाराष्ट्र",
   whatsapp: "+91 9185266472",
