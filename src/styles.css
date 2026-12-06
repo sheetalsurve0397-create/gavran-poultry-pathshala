@@ -207,10 +207,10 @@
 .ebook-faq-item h3 { margin-top: 0; }
 .shed-diagram { width: 100%; height: auto; margin: 0.75rem 0 1rem; border: 1px solid var(--border); border-radius: 0.75rem; background: var(--card); break-inside: avoid; }
 .ebook-cover { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.5rem; }
-.page-watermark { position: absolute; top: 50%; left: 50%; width: 60%; max-width: 120mm; transform: translate(-50%, -50%); opacity: 0.06; pointer-events: none; z-index: 0; }
+.page-watermark { display: none; }
 .ebook-page > :not(.page-watermark) { position: relative; z-index: 1; }
 .ebook-page > .ebook-footer { position: absolute; }
-.print-watermark { display: none; }
+.print-watermark { display: block; position: fixed; top: 50%; left: 50%; width: 240px; max-width: 60vw; transform: translate(-50%, -50%); opacity: 0.22; pointer-events: none; z-index: 5; }
 .ebook-cover h1 { font-size: 26pt; font-weight: 800; line-height: 1.35; color: var(--primary); margin-top: 0.75rem; }
 .cover-img { height: 165mm; width: auto; aspect-ratio: 2/3; object-fit: contain; border-radius: 12px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18); }
 .ebook-footer {
@@ -228,7 +228,7 @@
 @media print {
   .no-print, .ebook-footer, .page-watermark { display: none !important; }
   html, body, .ebook { background: #FAF8F2 !important; }
-  .print-watermark { display: block; position: fixed; top: 50%; left: 50%; width: 110mm; transform: translate(-50%, -50%); opacity: 0.06; z-index: 0; }
+ .print-watermark { display: block; position: fixed; top: 50%; left: 50%; width: 110mm; transform: translate(-50%, -50%); opacity: 0.06; z-index: 0; } 
   * { print-color-adjust: exact; }
   .ebook-page { margin: 0; padding: 0; box-shadow: none; width: auto; min-height: 0; background: transparent; page-break-before: always; break-before: page; }
   .ebook-cover { min-height: 255mm; justify-content: center; }
