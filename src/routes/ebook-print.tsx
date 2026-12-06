@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import logoAsset from "../assets/gavranfarm-logo.jpg.asset.json";
-import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
+import logoAsset from "../assets/IMG-20261121-WA0000(3).jpg";
+import coverAsset from "../assets/file_0000000086908211a64ccbcdb0f72060.png";
 import shed from "../assets/farm-shed.jpg";
 import chicks from "../assets/farm-chicks.jpg";
 import eggs from "../assets/farm-eggs.jpg";
@@ -173,7 +173,7 @@ function EbookPrint() {
 
   return (
     <div className="ebook bg-muted min-h-screen font-marathi">
-      <img src={logoAsset.url} alt="" aria-hidden="true" className="print-watermark" />
+      <img src={logoAsset} alt="" aria-hidden="true" className="print-watermark" />
       <div className="no-print sticky top-0 z-10 bg-primary text-primary-foreground shadow-md">
         <div className="mx-auto flex max-w-[210mm] flex-wrap items-center justify-between gap-3 px-4 py-3">
           <Link to="/" className="text-sm underline">← मुख्य पान</Link>
@@ -190,13 +190,13 @@ function EbookPrint() {
 
       <section className="ebook-page ebook-cover">
         <div className="text-sm tracking-widest">{BRAND.site}</div>
-        <img src={coverAsset.url} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} className="cover-img" />
+        <img src={coverAsset} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} className="cover-img" />
         <h1>{BRAND.title}</h1>
         <p className="text-xl">{BRAND.subtitle}</p>
         <p className="mt-4 text-lg font-semibold">प्रकाशक: GavRan Farm ({BRAND.site})</p>
         <p>{BRAND.address}</p>
         <p>वेबसाइट: {BRAND.site} | ईमेल: {SUPPORT_EMAIL}</p>
-        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
+        <img src={logoAsset} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
@@ -204,7 +204,7 @@ function EbookPrint() {
         <h2>{INTRO_TITLE}</h2>
         {INTRO.map((t) => <p key={t}>{t}</p>)}
         <p className="mt-6 text-right font-semibold">{INTRO_SIGN}</p>
-        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
+        <img src={logoAsset} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
@@ -219,7 +219,7 @@ function EbookPrint() {
             </li>
           ))}
         </ol>
-        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
+        <img src={logoAsset} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
@@ -235,7 +235,7 @@ function EbookPrint() {
               <div className="ebook-check"><strong>✅ मुख्य सारांश</strong><ul>{EXTRAS[i].checklist.map((x) => <li key={x}>{x}</li>)}</ul></div>
             </>
           )}
-          <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
+          <img src={logoAsset} alt="" aria-hidden="true" className="page-watermark" />
           <Footer />
         </section>
       ))}
