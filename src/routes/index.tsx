@@ -9,10 +9,10 @@ import { EBOOK, StoreSection } from "../components/StoreSection";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "गावरान कुक्कुटपालन ई-बुक ₹75 | GavRan Farm" },
-      { name: "description", content: "शून्यापासून विक्रीपर्यंत — १५ धड्यांची मराठी मार्गदर्शिका, फक्त ₹75." },
+      { title: "गावरान कुक्कुटपालन ई-बुक ₹99 | GavRan Farm" },
+      { name: "description", content: "शून्यापासून विक्रीपर्यंत — १५ धड्यांची मराठी मार्गदर्शिका, फक्त ₹99." },
       { property: "og:title", content: "गावरान कुक्कुटपालन ई-बुक | GavRan Farm" },
-      { property: "og:description", content: "१५ धडे, लसीकरण तक्ता, १०० पिल्लांचा नफा हिशोब — फक्त ₹75." },
+      { property: "og:description", content: "१५ धडे, लसीकरण तक्ता, १०० पिल्लांचा नफा हिशोब — फक्त ₹99." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -42,7 +42,7 @@ function Index() {
             <li>✅ ऋतुमानानुसार व्यवस्थापन, हर्बल उपचार, उबवणी व शासकीय योजना</li>
           </ul>
           <button type="button" onClick={() => setProduct(EBOOK)} className="mt-6 rounded-lg bg-accent px-8 py-3 text-lg font-bold text-accent-foreground shadow-lg hover:opacity-90">
-            आत्ताच खरेदी करा — ₹{BRAND.price}
+            आत्ताच खरेदी करा — ₹99
           </button>
         </div>
       </section>
