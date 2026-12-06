@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
+import coverAsset from "../assets/file_0000000086908211a64ccbcdb0f72060.png";
 import type { Product } from "./BuyModal";
 
 const EBOOK_POINTS = [
@@ -56,7 +56,7 @@ export function StoreSection({ onBuy }: { onBuy: (p: Product) => void }) {
           <article className="bg-premium relative grid gap-6 rounded-3xl border border-border p-6 shadow-xl sm:grid-cols-[200px_minmax(0,1fr)] md:p-8">
             <div className="relative mx-auto w-44 sm:w-full">
               <span className="glow-gold absolute -top-3 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-full bg-gold px-3 py-1 text-xs font-bold text-gold-foreground">🔥 सर्वोत्तम विक्री (Best Seller)</span>
-              <img src={coverAsset.url} alt="Gavran Farm ई-बुक कव्हर — देशी कोंबड्यांचे संगोपन" width={1024} height={1536} loading="lazy" className="aspect-[2/3] w-full rounded-xl bg-card object-contain shadow-xl" />
+              <img src={coverAsset} alt="Gavran Farm ई-बुक कव्हर — देशी कोंबड्यांचे संगोपन" width={1024} height={1536} loading="lazy" className="aspect-[2/3] w-full rounded-xl bg-card object-contain shadow-xl" />
             </div>
             <div className="min-w-0">
               <h3 className="text-xl font-extrabold leading-snug text-primary md:text-2xl">गावरान कुक्कुटपालन: शून्यापासून विक्रीपर्यंत </h3>
