@@ -14,10 +14,12 @@ const APP_POINTS = [
   "पक्षी, बॅच, मरतूक आणि रोजच्या अंड्यांची सोपी मराठी नोंद",
   "लसीकरण आणि खाद्याचे स्मार्ट रिमाइंडर्स (Alerts)",
   "१००% अचूक नफा-तोटा आणि FCR रिपोर्ट्स",
+  "वार्षिक प्लॅन (₹799) सोबत ₹99 चे संपूर्ण ई-बुक मोफत!",
 ];
 
-export const EBOOK: Product = { id: "ebook", name: "गावरान कुक्कुटपालन ई-बुक (मराठी PDF)", price: 75 };
-export const APP_PRO: Product = { id: "app", name: "GavRan Farm Smart App PRO (१ वर्ष)", price: 399 };
+export const EBOOK: Product = { id: "ebook", name: "गावरान कुक्कुटपालन ई-बुक (मराठी PDF)", price: 99 };
+export const APP_PRO_YEARLY: Product = { id: "app", name: "GavRan Farm Smart App PRO (१ वर्ष + मोफत ई-बुक)", price: 799 };
+export const APP_PRO_MONTHLY: Product = { id: "app-monthly", name: "GavRan Farm Smart App PRO (मासिक प्लॅन)", price: 99 };
 
 function Checks({ items }: { items: string[] }) {
   return (
@@ -62,11 +64,11 @@ export function StoreSection({ onBuy }: { onBuy: (p: Product) => void }) {
               <span className="mt-3 inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-bold text-primary">📘 १५ धड्यांची संपूर्ण मार्गदर्शिका (मराठी PDF)</span>
               <p className="mt-4 font-bold">या ई-बुकमध्ये काय शिकायला मिळेल?</p>
               <Checks items={EBOOK_POINTS} />
-              <Price old={199} now={75} prefix="फक्त" pill="62% OFF" />
+              <Price old={199} now={99} prefix="फक्त" pill="50% OFF" />
               <button type="button" onClick={() => onBuy(EBOOK)} className="mt-4 w-full rounded-xl bg-success px-6 py-3.5 text-lg font-bold text-primary-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
-                आत्ताच ₹75 मध्ये खरेदी करा (Buy Now)
+                आत्ताच ₹99 मध्ये खरेदी करा (Buy Now)
               </button>
-              <Link to="/guide" className="mt-3 block text-center font-semibold text-primary underline-offset-4 hover:underline">धडा १ व २ मोफत वाचा →</Link>
+              <Link to="/guide" className="mt-3 block text-center font-semibold text-primary underline-offset-4 hover:underline">धडा १ मोफत वाचा →</Link>
             </div>
           </article>
 
@@ -75,9 +77,12 @@ export function StoreSection({ onBuy }: { onBuy: (p: Product) => void }) {
             <h3 className="mt-4 text-xl font-extrabold leading-snug text-primary md:text-2xl">GavRan Farm Smart App PRO <span className="block text-base font-semibold text-foreground">संपूर्ण फार्म व्यवस्थापन</span></h3>
             <Checks items={APP_POINTS} />
             <div className="mt-auto">
-              <Price old={499} now={399} suffix="/ वर्ष" pill="20% OFF" />
-              <button type="button" onClick={() => onBuy(APP_PRO)} className="mt-4 w-full rounded-xl bg-emerald px-6 py-3.5 text-lg font-bold text-emerald-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
-                PRO सदस्यत्व घ्या (₹399)
+              <Price old={999} now={799} suffix="/ वर्ष" pill="मोफत ई-बुकसह" />
+              <button type="button" onClick={() => onBuy(APP_PRO_YEARLY)} className="mt-4 w-full rounded-xl bg-emerald px-6 py-3.5 text-lg font-bold text-emerald-foreground shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl">
+                वार्षिक PRO घ्या (₹799 + मोफत ई-बुक)
+              </button>
+              <button type="button" onClick={() => onBuy(APP_PRO_MONTHLY)} className="mt-2.5 w-full rounded-xl border-2 border-emerald/60 bg-emerald/10 px-6 py-3 text-base font-bold text-emerald transition hover:bg-emerald/20">
+                मासिक PRO प्लॅन (₹99 / महिना)
               </button>
               <Link to="/demo" className="mt-3 block rounded-xl border border-emerald px-6 py-3 text-center font-semibold text-emerald hover:bg-emerald/10">६-पायऱ्यांचा मोफत डेमो पहा →</Link>
             </div>
