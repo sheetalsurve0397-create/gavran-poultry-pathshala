@@ -9,7 +9,9 @@ import { EXTRAS } from "../content/ebook-extras";
 import { CONCLUSION, CONCLUSION_TITLE, INTRO, INTRO_SIGN, INTRO_TITLE, ROI500 } from "../content/ebook-additions";
 import { FAQ_TITLE, FAQS } from "../content/ebook-expansion";
 import { BRAND, BREEDS, CHAPTERS, ROI, VACCINES, type Block } from "../content/ebook";
-
+import { useState } from "react";
+import { BuyModal, type Product } from "../components/BuyModal";
+import { EBOOK, APP_PRO_YEARLY } from "../components/StoreSection";
 export const Route = createFileRoute("/ebook-print")({
   head: () => ({
     meta: [
@@ -167,6 +169,8 @@ function renderBlock(b: Block, i: number) {
 }
 
 function EbookPrint() {
+  const [buyProduct, setBuyProduct] = useState<Product | null>(null);
+
   return (
     <div className="ebook bg-muted min-h-screen font-marathi">
       <img src={logoAsset.url} alt="" aria-hidden="true" className="print-watermark" />
@@ -175,12 +179,12 @@ function EbookPrint() {
           <Link to="/" className="text-sm underline">← मुख्य पान</Link>
           <button
             type="button"
-            onClick={() => window.print()}
+            onClick={() => setBuyProduct(EBOOK)}
             className="rounded-md bg-accent px-5 py-2.5 font-bold text-accent-foreground shadow hover:opacity-90"
           >
-            📥 संपूर्ण १५ धड्यांची PDF सेव्ह करा (Download PDF)
+            🔒 संपूर्ण १५ धड्यांची PDF खरेदी करा (₹99)
           </button>
-          <span className="w-full text-xs opacity-80">प्रिंट विंडोमध्ये "Save as PDF" निवडा, पेपर A4, आणि "Background graphics" चालू ठेवा.</span>
+          <span className="w-full text-xs opacity-80">सध्या धडा १ मोफत उपलब्ध आहे. संपूर्ण १५ धडे व प्रिंट/PDF साठी ई-बुक खरेदी करा.</span>
         </div>
       </div>
 
@@ -206,14 +210,22 @@ function EbookPrint() {
 
       <section className="ebook-page has-watermark">
         <h2>अनुक्रमणिका</h2>
-        <ol className="toc">{CHAPTERS.map((c, i) => <li key={c.title}><a href={`#dhada-${i + 1}`} className="hover:text-primary hover:underline">धडा {mr(i + 1)}: {c.title}</a></li>)}</ol>
+        <ol className="toc">
+          {CHAPTERS.map((c, i) => (
+            <li key={c.title}>
+              <a href={`#dhada-${i + 1}`} className="hover:text-primary hover:underline">
+                धडा {mr(i + 1)}: {c.title} {i === 0 ? "(मोफत)" : "🔒"}
+              </a>
+            </li>
+          ))}
+        </ol>
         <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
         <Footer />
       </section>
 
-      {CHAPTERS.map((c, i) => (
+      {CHAPTERS.slice(0, 1).map((c, i) => (
         <section key={c.title} id={`dhada-${i + 1}`} className="ebook-page has-watermark scroll-mt-28">
-          <div className="chapter-no">धडा {mr(i + 1)}</div>
+          <div className="chapter-no">धडा {mr(i + 1)} (मोफत नमुना)</div>
           <h2>{c.title}</h2>
           {PHOTOS[i] && <img src={PHOTOS[i][0]} alt={PHOTOS[i][1]} width={1280} height={640} loading="lazy" className="ebook-photo" />}
           {c.blocks.map(renderBlock)}
@@ -228,29 +240,45 @@ function EbookPrint() {
         </section>
       ))}
 
-      <section id="faq" className="ebook-page has-watermark scroll-mt-28">
-        <h2>{FAQ_TITLE}</h2>
-        {FAQS.map(([question, answer]) => (
-          <article key={question} className="ebook-faq-item">
-            <h3>{question}</h3>
-            <p>{answer}</p>
-          </article>
-        ))}
-        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
-        <Footer />
+      <section id="dhada-2" className="ebook-page no-print border-2 border-dashed border-primary/40 bg-card text-center">
+        <div className="mx-auto max-w-xl py-8">
+          <div className="mx-auto mb-4 flex size-16 items-center justify-center rounded-full bg-primary/10 text-3xl">🔒</div>
+          <h2 className="text-2xl font-extrabold text-primary">धडा २ ते १५ आणि संपूर्ण PDF लॉक आहे</h2>
+          <p className="mt-3 text-base text-muted-foreground">
+            पुढील सर्व १४ धडे (देशी जाती, कमी खर्चात शेड, ब्रूडिंग, लसीकरण वेळापत्रक, १००–५०० कोंबड्यांचे नफा गणित, अझोला व हर्बल उपचार) वाचण्यासाठी आणि PDF डाउनलोड करण्यासाठी ई-बुक खरेदी करा.
+          </p>
+
+          <div className="mt-6 rounded-2xl bg-secondary/70 p-5 text-left">
+            <p className="mb-2 font-bold text-primary">लॉक केलेले धडे:</p>
+            <ul className="space-y-1.5 text-sm text-muted-foreground">
+              {CHAPTERS.slice(1).map((c, idx) => (
+                <li key={c.title} id={`dhada-${idx + 2}`}>
+                  🔒 धडा {mr(idx + 2)}: {c.title}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <button
+              type="button"
+              onClick={() => setBuyProduct(EBOOK)}
+              className="rounded-xl bg-success px-6 py-3.5 text-lg font-bold text-primary-foreground shadow-lg hover:opacity-90"
+            >
+              📘 ई-बुक खरेदी करा (फक्त ₹99)
+            </button>
+            <button
+              type="button"
+              onClick={() => setBuyProduct(APP_PRO_YEARLY)}
+              className="rounded-xl bg-emerald px-6 py-3.5 text-base font-bold text-emerald-foreground shadow-lg hover:opacity-90"
+            >
+              ⭐ वार्षिक PRO घ्या (₹799 + ई-बुक मोफत)
+            </button>
+          </div>
+        </div>
       </section>
 
-      <section className="ebook-page has-watermark">
-        <h2>{CONCLUSION_TITLE}</h2>
-        {CONCLUSION.map((t) => <p key={t}>{t}</p>)}
-        <div className="mt-8 border-t pt-4 text-center">
-          <p className="font-semibold">© २०२६ GavRan Farm ({BRAND.site})</p>
-          <p>पत्ता: {BRAND.address}</p>
-          <p>अधिकृत वेबसाइट: {BRAND.site} | ईमेल: {SUPPORT_EMAIL}</p>
-        </div>
-        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
-        <Footer />
-      </section>
+      {buyProduct && <BuyModal product={buyProduct} onClose={() => setBuyProduct(null)} />}
     </div>
   );
 }
