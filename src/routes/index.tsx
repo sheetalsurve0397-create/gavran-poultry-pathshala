@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import coverAsset from "../assets/ebook-cover-vertical.jpg.asset.json";
-import logo from "../assets/gavranfarm-logo.jpg.asset.json";
+import coverAsset from "../assets/file_0000000086908211a64ccbcdb0f72060.png";
+import logo from "../assets/IMG-20261121-WA0000(3).jpg";
 import { BRAND, CHAPTERS } from "../content/ebook";
 import { BuyModal, type Product } from "../components/BuyModal";
 import { EBOOK, StoreSection } from "../components/StoreSection";
@@ -26,11 +26,11 @@ function Index() {
   return (
     <main className="min-h-screen bg-background font-marathi text-foreground">
       <header className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-        <img src={logo.url} alt="GavRan Farm" width={72} height={72} className="h-18 w-18 rounded-full" />
+        <img src={logo} alt="GavRan Farm" width={72} height={72} className="h-18 w-18 rounded-full" />
         <span className="text-sm text-muted-foreground">{BRAND.site}</span>
       </header>
       <section className="mx-auto grid max-w-5xl gap-10 px-4 py-8 md:grid-cols-2 md:items-center">
-        <img src={coverAsset.url} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} fetchPriority="high" className="aspect-[2/3] w-full max-w-sm justify-self-center rounded-xl object-contain shadow-xl" />
+        <img src={coverAsset} alt="Gavran Farm ई-बुक कव्हर" width={1024} height={1536} fetchPriority="high" className="aspect-[2/3] w-full max-w-sm justify-self-center rounded-xl object-contain shadow-xl" />
         <div>
           <h1 className="text-3xl font-extrabold leading-snug text-primary md:text-4xl">{BRAND.title}</h1>
           <p className="mt-2 text-lg">{BRAND.subtitle}</p>
