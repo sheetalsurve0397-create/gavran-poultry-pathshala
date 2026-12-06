@@ -219,7 +219,7 @@
   font-size: 8.5pt; text-align: center; color: var(--muted-foreground);
 }
 
-@media screen and (max-width: 820px) { .ebook-page { width: auto; min-height: 0; margin: 0.75rem; padding: 1.25rem 1rem 5rem; } .ebook-footer { left: 1rem; right: 1rem; } .cover-img { height: auto; width: 100%; max-width: 22rem; } }
+@media screen and (max-width: 820px) { .ebook-page { width: auto; min-height: 0; margin: 0.75rem; padding: 1.25rem 1rem 5rem; } .ebook-footer { left: 1rem; right: 1rem; } .cover-img { height: auto; width: 100%; max-width: 22rem; } .ebook-table-wrap { overflow-x: auto; } }
 @page {
   size: A4; margin: 14mm 16mm 20mm; background: #FAF8F2;
   @bottom-left { content: "GavRan Farm — गावरान कुक्कुटपालन मार्गदर्शन | अधिकृत वेबसाइट: gavranfarm.in"; font-family: "Noto Sans Devanagari", sans-serif; font-size: 8.5pt; color: #555; border-top: 1px solid #d8d2c2; vertical-align: middle; }

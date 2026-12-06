@@ -228,6 +228,18 @@ function EbookPrint() {
         </section>
       ))}
 
+      <section id="faq" className="ebook-page has-watermark scroll-mt-28">
+        <h2>{FAQ_TITLE}</h2>
+        {FAQS.map(([question, answer]) => (
+          <article key={question} className="ebook-faq-item">
+            <h3>{question}</h3>
+            <p>{answer}</p>
+          </article>
+        ))}
+        <img src={logoAsset.url} alt="" aria-hidden="true" className="page-watermark" />
+        <Footer />
+      </section>
+
       <section className="ebook-page has-watermark">
         <h2>{CONCLUSION_TITLE}</h2>
         {CONCLUSION.map((t) => <p key={t}>{t}</p>)}
